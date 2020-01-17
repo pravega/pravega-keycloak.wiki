@@ -15,8 +15,18 @@ Update `buildVersion` in `gradle.properties` with a release version for this lib
 [Travis](https://travis-ci.com/pravega/pravega-keycloak) automatically publishes the library to [JCenter](https://bintray.com/bintray/jcenter).   Whether to publish to the [snapshot](https://oss.jfrog.org/artifactory/oss-snapshot-local/io/pravega/pravega-keycloak-client/) vs [release](https://oss.jfrog.org/artifactory/oss-release-local/io/pravega/pravega-keycloak-client/) repository is determined by the `buildVersion`.   Snapshot builds have a version number with a `-SNAPSHOT` suffix.
 
 ## Publish Release Notes to Github
-Create a release using the [Releases](https://github.com/pravega/pravega-keycloak/releases) page.
-Use a title of "Version x.y.z", and write useful release notes.
+
+After your pull request with Gradle changes is merged, tag the release using the sample series of steps shown below:
+```bash
+$ git clone https://github.com/pravega/pravega-keycloak.git
+$ cd pravega-keycloak
+$ git checkout release-0.6
+$ git tag v0.6.1
+$ git push origin v0.6.1
+```
+
+Then, Create a release using the [Releases](https://github.com/pravega/pravega-keycloak/releases) page. Use the title of "Version x.y.z", and write useful release notes.
+
 
 
 ## Update Build Version on Master Branch
