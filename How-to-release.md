@@ -60,3 +60,44 @@ Once the steps above are done, we need to make version changes to both `master` 
 
 Once the last change is merged, we need to tag the commit point in the same way we described for a bug-fix release. See the instructions in the previous section.
 
+# Pushing a release candidate (RC) out
+
+## Step 1: Create a pre-release on GitHub
+
+On the GitHub repository page, go to releases and create a new draft. On the draft:
+
+* Mark it as a "pre-release". 
+* Fill out the tag field. Note that this is a release candidate, so the tag should look like `vX.Y.Z-rcA` (ex: v0.8.0-rc0)
+
+## Step 2: Build and push the distribution to Maven
+
+First, update the property `signing.keyId` in gradle.properties with your signing key (looks like `00B5050F`). 
+
+Then execute the following command (after replacing the `<params>`): 
+
+```
+./gradlew clean assemble publish -PpublishRepo=mavenCentral \ 
+-PdoSigning=true -Psigning.password=<your-signing-key-password> \ 
+-PpublishUsername=<sonatype-oss-username> -PpublishPassword=<sonatype-oss-password> 
+```
+
+## Step 3: Create a file containing all the commits. 
+
+```
+git log <commit-id-of-last-release>..<latest-commit-id-of-release-branch> > commits.txt
+git log e49f9a6050ab5c76f44004a3289d047fe674cb55..dd3fea799d9b5f6ceb85304d73ed4410dfbbc632 > commits.txt
+```
+
+## Step 3: Update release notes in the pre-release. 
+
+Attach the commits.txt file generated in the last step and draft release notes. 
+
+## Step 4: Publish the Github release.
+
+Publish the release candidate by clicking on the button on the draft page. Once published, request the developers and community to validate the candidate.
+
+
+
+
+
+
