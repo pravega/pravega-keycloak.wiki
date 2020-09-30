@@ -108,3 +108,6 @@ The steps are the same as the steps required for publishing the RC builds. There
 * When satisfied that everything is working, you can select the Release button in the top menu bar for https://oss.sonatype.org/content/repositories/iopravega-XXXX.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
+## Change the Pravega version.
+
+Once the release is done, create an issue and corresponding pull request to change the `buildVersion=0.8.0` in `gradle.properties` to `X.Y.(Z+1)-SNAPSHOT` (for example `0.8.1-SNAPSHOT`) for the release branch.
