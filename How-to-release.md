@@ -80,24 +80,31 @@ Then execute the following command (after replacing the `<params>`):
 -PdoSigning=true -Psigning.password=<your-signing-key-password> \ 
 -PpublishUsername=<sonatype-oss-username> -PpublishPassword=<sonatype-oss-password> 
 ```
+## Step 3: Verify the published builds
 
-## Step 3: Create a file containing all the commits. 
+* Login to Nexus Repository Manager using sonatype credentials with write access to `io.pravega` group.
+* Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format `iopravega-XXXX`, for example iopravega-1004)
+* Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
+* Once the operation completes, locate the URL field in the Summary tab of the newly closed repository (it will be something like https://oss.sonatype.org/content/repositories/iopravega-XXXX where XXXX is the number of the staging repository). This should be tested to ensure that all artifacts are present and functions as expected.
+
+## Step 4: Create a file containing all the commits. 
 
 ```
 git log <commit-id-of-last-release>..<latest-commit-id-of-release-branch> > commits.txt
 git log e49f9a6050ab5c76f44004a3289d047fe674cb55..dd3fea799d9b5f6ceb85304d73ed4410dfbbc632 > commits.txt
 ```
 
-## Step 3: Update release notes in the pre-release. 
+## Step 5: Update release notes in the pre-release. 
 
 Attach the commits.txt file generated in the last step and draft release notes. 
 
-## Step 4: Publish the Github release.
+## Step 6: Publish the Github release.
 
 Publish the release candidate by clicking on the button on the draft page. Once published, request the developers and community to validate the candidate.
 
+# Releasing
 
-
-
-
+The steps are the same as the steps required for publishing the RC builds. There is one minor difference in "step 3: Verify the published builds". 
+* When satisfied that everything is working, you can select the Release button in the top menu bar for https://oss.sonatype.org/content/repositories/iopravega-XXXX.
+* Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
