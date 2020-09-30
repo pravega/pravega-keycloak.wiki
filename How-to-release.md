@@ -5,7 +5,7 @@ To perform a release, you will need the following:
 1. A set of GPG signing key and password, which will be used for signing the artifacts. Follow the instructions in https://help.github.com/en/articles/generating-a-new-gpg-key for generating and configuring one. 
 2. Sonatype username/password with access to publish artifacts to the `io.pravega` group. 
 
-# Preparing the branch
+# I. Preparing the branch
 
 Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
 
@@ -60,7 +60,9 @@ Once the steps above are done, we need to make version changes to both `master` 
 
 Once the last change is merged, we need to tag the commit point in the same way we described for a bug-fix release. See the instructions in the previous section.
 
-# Pushing a release candidate (RC) out
+# II. Pushing a release candidate (RC) out
+
+If needed, release RC builds. Once the RC builds are validated, you could promote them to a final release (as described in section III below). 
 
 ## Step 1: Create a pre-release on GitHub
 
@@ -102,7 +104,7 @@ Attach the commits.txt file generated in the last step and draft release notes.
 
 Publish the release candidate by clicking on the button on the draft page. Once published, request the developers and community to validate the candidate.
 
-# Releasing
+# III. Releasing
 
 The steps are the same as the steps required for publishing the RC builds. There is one minor difference in "step 3: Verify the published builds". 
 * When satisfied that everything is working, you can select the Release button in the top menu bar for https://oss.sonatype.org/content/repositories/iopravega-XXXX.
